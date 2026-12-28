@@ -146,7 +146,7 @@ Full method in [`EVAL.md`](EVAL.md). Measured 2026-09-13 (scripts in `evals/`):
 
 | Metric | Value | How measured |
 |---|---|---|
-| Docs ingested | 38 filings / 1260 chunks / 18 companies (16 real, 2 seed) | `evals/metrics.py` over `data/processed/` |
+| Docs ingested | 39 filings (1,679 pages in `filings.json`) / 1,261 manifest chunks (1,259 in the live index) / 18 companies (16 real, 2 seed) | `data/processed/filings.json`, `chunks_manifest.json`, live `/api/health` |
 | Financial rows | 90 (FY2020–FY2026) | `financials.json` count |
 | Retrieval latency | avg 4.69 ms, p95 4.79 ms | 30 qa_set queries, local TF-IDF + Qdrant (excludes Groq generation) |
 | Cost per query | approx. $0.000040 at list pricing; observed $0 (Groq free tier) | ~554 measured input tokens × $0.05/1M in + ~150 out × $0.08/1M |
