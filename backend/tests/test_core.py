@@ -56,3 +56,34 @@ def test_risk_flag_high_on_negative_growth():
     company = {"id": "x", "revenue_growth_pct": -2}
     fins = [{"company_id": "x", "fiscal_year": "FY2024", "revenue": 100, "pat": 10, "debt_to_equity": 0.4}]
     assert compute_risk_flag(company, fins) == "HIGH"
+
+
+def test_carry_over_restores_blocked_filings():
+    from ingest.main import carry_over_previous_filings
+
+    prev_filings = [
+        {"company_id": "macpower", "fiscal_year": "FY2026", "page_count": 185},
+        {"company_id": "macpower", "fiscal_year": "FY2025", "page_count": 191},
+        {"company_id": "ganecos", "fiscal_year": "FY2024", "page_count": 4},
+    ]
+    prev_chunks = [
+        {"company_id": "macpower", "filing_year": "FY2026", "page": 1, "chunk_index": 0, "text": "real"},
+        {"company_id": "ganecos", "filing_year": "FY2024", "page": 1, "chunk_index": 0, "text": "seed"},
+    ]
+    filings = [
+        {"company_id": "macpower", "fiscal_year": "FY2024", "page_count": 4},
+        {"company_id": "ganecos", "fiscal_year": "FY2024", "page_count": 4},
+    ]
+    chunks = [
+        {"company_id": "macpower", "filing_year": "FY2024", "page": 1, "chunk_index": 0, "text": "seed"},
+        {"company_id": "ganecos", "filing_year": "FY2024", "page": 1, "chunk_index": 0, "text": "seed"},
+    ]
+
+    out_filings, out_chunks, degraded = carry_over_previous_filings(prev_filings, prev_chunks, filings, chunks)
+
+    assert degraded == {"macpower"}
+    mac_years = {f["fiscal_year"] for f in out_filings if f["company_id"] == "macpower"}
+    assert mac_years == {"FY2026", "FY2025"}
+    assert not any(c["company_id"] == "macpower" and c["filing_year"] == "FY2024" for c in out_chunks)
+    assert any(c["company_id"] == "macpower" and c["filing_year"] == "FY2026" for c in out_chunks)
+    assert any(c["company_id"] == "ganecos" for c in out_chunks)

@@ -3,29 +3,121 @@
 import time
 from pathlib import Path
 from typing import Any, Dict, List
+from urllib.parse import urlparse
 
 import requests
 
 from ingest.seed_profiles import build_filing_sections
-from ingest.utils import USER_AGENT, clean_doc_title, extract_fiscal_year, load_state, repo_root, sha256_file
+from ingest.utils import clean_doc_title, extract_fiscal_year, load_state, repo_root, sha256_file
+
+# NSE and BSE sit behind bot protection: a custom research User-Agent and a
+# cold request without cookies gets HTTP 403 from GitHub-hosted runners (it
+# worked on 2026-12-31 and was blocked on 2026-12-07 and 2027-01-01). Use a
+# browser-like session, warm cookies from the host's home page once, and
+# retry a block with backoff. If a host stays blocked, remember it for the
+# rest of the run so the remaining URLs fail fast instead of sleeping through
+# the same retries again.
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/124.0.0.0 Safari/537.36"
+)
+PDF_HEADERS = {
+    "User-Agent": BROWSER_USER_AGENT,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+HOST_HOME = {
+    "archives.nseindia.com": "https://www.nseindia.com/",
+    "www.nseindia.com": "https://www.nseindia.com/",
+    "nseindia.com": "https://www.nseindia.com/",
+    "www.bseindia.com": "https://www.bseindia.com/",
+    "bseindia.com": "https://www.bseindia.com/",
+}
+BLOCK_STATUSES = {403, 429}
+RETRY_ATTEMPTS = 3
+RETRY_BACKOFF_SECONDS = (5, 20)
+
+_session = requests.Session()
+_warmed_hosts: set = set()
+_blocked_hosts: set = set()
+
+
+def _host(url: str) -> str:
+    return (urlparse(url).hostname or "").lower()
+
+
+def _warm_host(host: str) -> None:
+    """Load the host's home page once so the session carries its cookies."""
+    home = HOST_HOME.get(host)
+    if not home or host in _warmed_hosts:
+        return
+    _warmed_hosts.add(host)
+    try:
+        _session.get(home, headers=PDF_HEADERS, timeout=30)
+    except Exception as exc:
+        print(f"  Cookie warm-up failed for {host}: {exc}")
 
 
 def download_pdf(url: str, dest: Path) -> bool:
     if url.startswith("seed://"):
         return False
-    try:
-        time.sleep(1.5)
-        resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=60)
-        resp.raise_for_status()
-        if "pdf" not in resp.headers.get("content-type", "").lower() and not url.endswith(".pdf"):
-            if not resp.content[:4] == b"%PDF":
-                return False
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(resp.content)
-        return True
-    except Exception as exc:
-        print(f"  PDF download failed: {exc}")
+    host = _host(url)
+    if host in _blocked_hosts:
+        print(f"  Skipping {host}: blocked earlier this run")
         return False
+    _warm_host(host)
+    headers = dict(PDF_HEADERS)
+    home = HOST_HOME.get(host)
+    if home:
+        headers["Referer"] = home
+
+    for attempt in range(1, RETRY_ATTEMPTS + 1):
+        wait = RETRY_BACKOFF_SECONDS[min(attempt - 1, len(RETRY_BACKOFF_SECONDS) - 1)]
+        try:
+            time.sleep(1.5)
+            resp = _session.get(url, headers=headers, timeout=60)
+            if resp.status_code in BLOCK_STATUSES:
+                if attempt < RETRY_ATTEMPTS:
+                    print(
+                        f"  HTTP {resp.status_code} from {host}; retrying in {wait}s "
+                        f"(attempt {attempt}/{RETRY_ATTEMPTS})"
+                    )
+                    time.sleep(wait)
+                    continue
+                _blocked_hosts.add(host)
+                print(f"  HTTP {resp.status_code} from {host}; marking host blocked for this run")
+            resp.raise_for_status()
+            if resp.content[:4] != b"%PDF":
+                print(
+                    f"  Non-PDF response from {host} "
+                    f"(content-type: {resp.headers.get('content-type', 'unknown')})"
+                )
+                return False
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(resp.content)
+            return True
+        except requests.HTTPError as exc:
+            status = exc.response.status_code if exc.response is not None else None
+            if attempt < RETRY_ATTEMPTS and status is not None and status >= 500:
+                print(
+                    f"  PDF download error ({exc}); retrying in {wait}s "
+                    f"(attempt {attempt}/{RETRY_ATTEMPTS})"
+                )
+                time.sleep(wait)
+                continue
+            print(f"  PDF download failed: {exc}")
+            return False
+        except Exception as exc:
+            if attempt < RETRY_ATTEMPTS:
+                print(
+                    f"  PDF download error ({exc}); retrying in {wait}s "
+                    f"(attempt {attempt}/{RETRY_ATTEMPTS})"
+                )
+                time.sleep(wait)
+                continue
+            print(f"  PDF download failed: {exc}")
+            return False
+    return False
 
 
 def _write_seed_pdf(company: Dict[str, Any], fiscal_year: str) -> Path:
