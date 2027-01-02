@@ -150,7 +150,7 @@ Full method in [`EVAL.md`](EVAL.md). Measured 2027-01-02 (scripts in `evals/`):
 | Financial rows | 90 (FY2020–FY2026) | `financials.json` count |
 | Retrieval latency | avg 32.02 ms, p95 34.3 ms | 30 qa_set queries, local TF-IDF + Qdrant (excludes Groq generation) |
 | Cost per query | approx. $0.000073 at list pricing; observed $0 (Groq free tier) | ~1,211 measured input tokens × $0.05/1M in + ~150 out × $0.08/1M |
-| Refresh time | avg 4.5 min over last 6 scheduled runs (all green) | GitHub Actions history |
+| Refresh time | 5m26s for the 2027-01-02 full-PDF run (3–4 min on the earlier seed-heavy corpus) | GitHub Actions history |
 | Citation precision | 0.20 overall — factual 3/10, numerical 2/10, cross-year 1/10 | `evals/eval_citation.py`, page-level match |
 
 Known gap: the refresh now ingests full annual-report PDFs for every company that publishes one (51 filings, 12,184 chunks, 9,404 pages). On that corpus the 384-dim TF-IDF index scores 0.20 offline citation precision (was 0.60 on the seed-heavy 1,261-chunk corpus): with ~800 chunks per company, TF-IDF ranks overview and boilerplate pages above the page that holds the answer. CI gate re-baselined to ≥ 0.20; next fix direction is hybrid or semantic retrieval (and SQL-first routing for number questions).
