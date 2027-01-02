@@ -142,18 +142,18 @@ GitHub Action (`.github/workflows/data_refresh.yml`) runs weekdays at 02:00 UTC 
 
 ## Eval & Numbers
 
-Full method in [`EVAL.md`](EVAL.md). Measured 2026-09-13 (scripts in `evals/`):
+Full method in [`EVAL.md`](EVAL.md). Measured 2027-01-02 (scripts in `evals/`):
 
 | Metric | Value | How measured |
 |---|---|---|
-| Docs ingested | 39 filings (1,679 pages in `filings.json`) / 1,261 manifest chunks (1,259 in the live index) / 18 companies (16 real, 2 seed) | `data/processed/filings.json`, `chunks_manifest.json`, live `/api/health` |
+| Docs ingested | 51 filings (9,404 pages in `filings.json`) / 12,184 manifest chunks / 18 companies (16 real, 2 seed) | `data/processed/filings.json`, `chunks_manifest.json` |
 | Financial rows | 90 (FY2020–FY2026) | `financials.json` count |
-| Retrieval latency | avg 4.69 ms, p95 4.79 ms | 30 qa_set queries, local TF-IDF + Qdrant (excludes Groq generation) |
-| Cost per query | approx. $0.000040 at list pricing; observed $0 (Groq free tier) | ~554 measured input tokens × $0.05/1M in + ~150 out × $0.08/1M |
+| Retrieval latency | avg 32.02 ms, p95 34.3 ms | 30 qa_set queries, local TF-IDF + Qdrant (excludes Groq generation) |
+| Cost per query | approx. $0.000073 at list pricing; observed $0 (Groq free tier) | ~1,211 measured input tokens × $0.05/1M in + ~150 out × $0.08/1M |
 | Refresh time | avg 4.5 min over last 6 scheduled runs (all green) | GitHub Actions history |
-| Citation precision | 0.60 overall — factual 10/10, numerical 2/10, cross-year 6/10 | `evals/eval_citation.py`, page-level match |
+| Citation precision | 0.20 overall — factual 3/10, numerical 2/10, cross-year 1/10 | `evals/eval_citation.py`, page-level match |
 
-Known gap: number questions against the two long real PDFs miss, because TF-IDF ranks overview pages when the target figure is not in the query. CI gate (≥ 0.50) locks current behavior; planned fix is SQL-first routing for number questions.
+Known gap: the refresh now ingests full annual-report PDFs for every company that publishes one (51 filings, 12,184 chunks, 9,404 pages). On that corpus the 384-dim TF-IDF index scores 0.20 offline citation precision (was 0.60 on the seed-heavy 1,261-chunk corpus): with ~800 chunks per company, TF-IDF ranks overview and boilerplate pages above the page that holds the answer. CI gate re-baselined to ≥ 0.20; next fix direction is hybrid or semantic retrieval (and SQL-first routing for number questions).
 
 ## Failure Cases
 

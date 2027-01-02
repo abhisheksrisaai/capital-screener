@@ -26,35 +26,51 @@
     },
     {
       "company_id": "ganecos",
-      "title": "Annual Report FY2024",
-      "fiscal_year": "FY2024",
-      "pdf_path": "data/raw/ganecos/ganecos_FY2024.pdf",
-      "pdf_hash": "1f7acfec42c4ff3ce0bc69f0872e13f0a794d17b48737130f137856454c89a6e",
-      "page_count": 4
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/ganecos/ganecos_FY2026.pdf",
+      "pdf_hash": "ace259971615ad68fb92f37f58cac3ce1a17c2a50b9dbe15dbba852d06121654",
+      "page_count": 290
     },
     {
       "company_id": "ganecos",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/ganecos/ganecos_FY2023.pdf",
-      "pdf_hash": "f360af0add5aab86d065e22efce74bde1698e0f5ad2df3ab6b3ce8c6407f69b5",
-      "page_count": 4
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/ganecos/ganecos_FY2025.pdf",
+      "pdf_hash": "b945436e312884a023322dae4f472dacb4b38ab570ed794d4162ecd212edb742",
+      "page_count": 302
+    },
+    {
+      "company_id": "ganecos",
+      "title": "Annual Report 2024",
+      "fiscal_year": "FY2024",
+      "pdf_path": "data/raw/ganecos/ganecos_FY2024.pdf",
+      "pdf_hash": "be494843197fa6431ee7ce1cbf73b6ed5d888e1042fa41d4e4d489c7cc1ed151",
+      "page_count": 261
     },
     {
       "company_id": "gandhitube",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/gandhitube/gandhitube_FY2026.pdf",
+      "pdf_hash": "d4988d56fb6ce32d2259d1cd968857b9978e6d5b6760b91b0d4edc7a63976071",
+      "page_count": 131
+    },
+    {
+      "company_id": "gandhitube",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/gandhitube/gandhitube_FY2025.pdf",
+      "pdf_hash": "7c1bdaf07835e6fc35f1cdcb077ca6e865b2190e0940127f6af2867625fb9a8d",
+      "page_count": 111
+    },
+    {
+      "company_id": "gandhitube",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/gandhitube/gandhitube_FY2024.pdf",
-      "pdf_hash": "a7d1cb641782809ecce9b0eaa017b986c65e5b1404cfc1b02a385f68aba682fc",
-      "page_count": 4
-    },
-    {
-      "company_id": "gandhitube",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/gandhitube/gandhitube_FY2023.pdf",
-      "pdf_hash": "39e1f4c5afa166d38d1b37c1236980fa838a864c0b39d4023cbe94a485c2e66b",
-      "page_count": 4
+      "pdf_hash": "143d802be49d91a928cf42e8a9a6a1a078e16d72d9c82669c9e556cdcf192b03",
+      "page_count": 116
     },
     {
       "company_id": "krishnadef",
@@ -82,26 +98,34 @@
     },
     {
       "company_id": "softtech",
-      "title": "Annual Report FY2024",
-      "fiscal_year": "FY2024",
-      "pdf_path": "data/raw/softtech/softtech_FY2024.pdf",
-      "pdf_hash": "ccc9a06d58835c6e037c8ac9293832debed134c5e0f3d81313b43dd493bb243d",
-      "page_count": 4
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/softtech/softtech_FY2026.pdf",
+      "pdf_hash": "e2d61c1728f0ecb39bd230de35b62b53b6778f332e90930ecfc364e3ec3bdab0",
+      "page_count": 368
     },
     {
       "company_id": "softtech",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/softtech/softtech_FY2023.pdf",
-      "pdf_hash": "6469e62a0e3a6c21141bd3a91eed3cfd3936e3da7ff693a93a211270a8ad7d6e",
-      "page_count": 4
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/softtech/softtech_FY2025.pdf",
+      "pdf_hash": "edf2a62f27de4eb38a7f8352d5711ed27f55e3a67639a1e02c5ee433958ed30a",
+      "page_count": 319
+    },
+    {
+      "company_id": "softtech",
+      "title": "Annual Report 2024",
+      "fiscal_year": "FY2024",
+      "pdf_path": "data/raw/softtech/softtech_FY2024.pdf",
+      "pdf_hash": "cfa7e90a486550313f204dd107613cf42e9d6aa0f6f71f309f5a2c9d450b9d9d",
+      "page_count": 312
     },
     {
       "company_id": "sbal",
       "title": "Annual Report FY2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/sbal/sbal_FY2024.pdf",
-      "pdf_hash": "f4be99330ae3240700d8ff8f2e6531a2a5a5cce815a4ae2af075904c558a3cee",
+      "pdf_hash": "60f453de27c1a242619cfa0a568980f24d7127f16c47d6bfaa7dfc30fe2362c7",
       "page_count": 4
     },
     {
@@ -109,47 +133,63 @@
       "title": "Annual Report FY2023",
       "fiscal_year": "FY2023",
       "pdf_path": "data/raw/sbal/sbal_FY2023.pdf",
-      "pdf_hash": "560365f55029b4541158138d94808320f3cb61bc29075d7abd6ed0e04b18af95",
+      "pdf_hash": "0fe76035baa994cf0360240d9746ab68a35989286d1eedc011ffbfcb60a012c9",
       "page_count": 4
     },
     {
       "company_id": "jayagrogn",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/jayagrogn/jayagrogn_FY2026.pdf",
+      "pdf_hash": "88a88b6878bf38c082b66e7dc9a5b75f83e36528a0c16183274295df5950fa74",
+      "page_count": 110
+    },
+    {
+      "company_id": "jayagrogn",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/jayagrogn/jayagrogn_FY2025.pdf",
+      "pdf_hash": "8d141757e00d764bdd54e3ad0877a8d60e1222c661ad2d78bc7553d95ad33006",
+      "page_count": 101
+    },
+    {
+      "company_id": "jayagrogn",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/jayagrogn/jayagrogn_FY2024.pdf",
-      "pdf_hash": "17994792cc67e175c196293325f869b268cb58a74fc41fa7dc0a5502fce0c214",
-      "page_count": 4
-    },
-    {
-      "company_id": "jayagrogn",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/jayagrogn/jayagrogn_FY2023.pdf",
-      "pdf_hash": "5e24095aed1fef6f60d9456273f134b15044f521da368dd580c1c995802d4956",
-      "page_count": 4
+      "pdf_hash": "909622e6ed84da3bddb583f2e6512a6bc98c93ec715a32ac57f62af86a0e8689",
+      "page_count": 95
     },
     {
       "company_id": "shivalik",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/shivalik/shivalik_FY2026.pdf",
+      "pdf_hash": "7bf0048a77926c31e1378c08a062177e3d83eb34c34eeabba0a48ee9518fa8af",
+      "page_count": 189
+    },
+    {
+      "company_id": "shivalik",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/shivalik/shivalik_FY2025.pdf",
+      "pdf_hash": "7c4c606188913de9fc27116134597cdd3f60e9182ce09986b3107dd36029fe38",
+      "page_count": 180
+    },
+    {
+      "company_id": "shivalik",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/shivalik/shivalik_FY2024.pdf",
-      "pdf_hash": "32a89a66d03d8a92538fc0750e089550370fd75fa296b6a853dcbad2bb171da2",
-      "page_count": 4
-    },
-    {
-      "company_id": "shivalik",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/shivalik/shivalik_FY2023.pdf",
-      "pdf_hash": "046db0b2e39de241dd0545d9024fc324623a1503e06991cc14635e9d74e44b2e",
-      "page_count": 4
+      "pdf_hash": "865e09af1ef36cefc4fb9936391d720d6e40fb6b1057e9c03ee76d49a4c8a7bb",
+      "page_count": 169
     },
     {
       "company_id": "dynemic",
       "title": "Annual Report FY2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/dynemic/dynemic_FY2024.pdf",
-      "pdf_hash": "aa3ef6389694c4ef1a0813cf75ec16a9db4a4446d42391f870a95499788b7b3d",
+      "pdf_hash": "8bba00d3c0e645136ceca339811e66dfe47e61bc649d24599b00a9c42f93447c",
       "page_count": 4
     },
     {
@@ -157,104 +197,152 @@
       "title": "Annual Report FY2023",
       "fiscal_year": "FY2023",
       "pdf_path": "data/raw/dynemic/dynemic_FY2023.pdf",
-      "pdf_hash": "3ac5ce323e5186fbba5d68ae7323909de5c5b307366e231473283c2ee064a5b1",
+      "pdf_hash": "84c180edc85ac0e78bcd29b9bc72a9991e24dc9a1cd6b75db7a9614f9d880bd5",
       "page_count": 4
     },
     {
       "company_id": "nibe",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/nibe/nibe_FY2026.pdf",
+      "pdf_hash": "2667daadb5c5fd2585262e6000bdb1dca6c4deced084d3f293eb8dc2a716b306",
+      "page_count": 268
+    },
+    {
+      "company_id": "nibe",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/nibe/nibe_FY2025.pdf",
+      "pdf_hash": "178424812257c6cfeea4b95e9f03637e2297db86467701a0d85fa55741023015",
+      "page_count": 199
+    },
+    {
+      "company_id": "nibe",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/nibe/nibe_FY2024.pdf",
-      "pdf_hash": "bae68b59e7184eca0aaa40368685f1a9e62d468d936909db8a38adc32c82febd",
-      "page_count": 4
-    },
-    {
-      "company_id": "nibe",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/nibe/nibe_FY2023.pdf",
-      "pdf_hash": "d1b7e3b5cbb77dc6a49d44c1f03c516e38edea4b7d813690cc2511ea29394647",
-      "page_count": 4
+      "pdf_hash": "132e32d7c79908a6e55be04c4c64553c205dc7526664de9ac4ff6c53d9d3cbee",
+      "page_count": 170
     },
     {
       "company_id": "orientbell",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/orientbell/orientbell_FY2026.pdf",
+      "pdf_hash": "6884732fe72c02b5626e83b69bd6eca87a8a548cc501547605d6acf19c30fced",
+      "page_count": 134
+    },
+    {
+      "company_id": "orientbell",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/orientbell/orientbell_FY2025.pdf",
+      "pdf_hash": "7821af860f2ef0aacd8046066f92b2c35ce532459591504c6f1848dae0d5b832",
+      "page_count": 110
+    },
+    {
+      "company_id": "orientbell",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/orientbell/orientbell_FY2024.pdf",
-      "pdf_hash": "072c6a6ab979f6a707d704ff56713f9f670bd587bef5c0dc895da1d2197295b4",
-      "page_count": 4
-    },
-    {
-      "company_id": "orientbell",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/orientbell/orientbell_FY2023.pdf",
-      "pdf_hash": "8455875f61bcf165c19cdcd2c5909deffb32738d8c71dbb3a142d2a0e770d41a",
-      "page_count": 4
+      "pdf_hash": "4d83d479583d926916831124c5a180c2bc970af5fb80dd4b4a4cc4e61c8ce868",
+      "page_count": 261
     },
     {
       "company_id": "hpl",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/hpl/hpl_FY2026.pdf",
+      "pdf_hash": "14fe7343fc87dfaf977c34ea19788183aa02b5170632f599d4a4e44a4fdb99a5",
+      "page_count": 241
+    },
+    {
+      "company_id": "hpl",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/hpl/hpl_FY2025.pdf",
+      "pdf_hash": "89f6f40d49ac12fc3bec3f0a1b611e680afc9697d2e481aa47033b333aacb022",
+      "page_count": 234
+    },
+    {
+      "company_id": "hpl",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/hpl/hpl_FY2024.pdf",
-      "pdf_hash": "e87cdea28d3f5374c6d2fc9f7170962fd782645600a9bae8163ccd30907f926d",
-      "page_count": 4
-    },
-    {
-      "company_id": "hpl",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/hpl/hpl_FY2023.pdf",
-      "pdf_hash": "f5fb26a1d95932ddacb4ccd065b6f36985f8384e1e5717379194af6807ab6a02",
-      "page_count": 4
+      "pdf_hash": "f4d719b8b0e806abbc5a55300b2ae3dbd29669910fa256f7d61b6ecf864a57e0",
+      "page_count": 143
     },
     {
       "company_id": "kriti",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/kriti/kriti_FY2026.pdf",
+      "pdf_hash": "28afb64c059dcf164cd7caf5e57dfd372dd1c1382e986a99f11d1fdae1a0ca49",
+      "page_count": 181
+    },
+    {
+      "company_id": "kriti",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/kriti/kriti_FY2025.pdf",
+      "pdf_hash": "cff8c3ce0f0ef12b8a552ac2e102bb5a14b6254aa6696db188b05637fdeed048",
+      "page_count": 182
+    },
+    {
+      "company_id": "kriti",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/kriti/kriti_FY2024.pdf",
-      "pdf_hash": "b14cf7e496abf6510f671cec780244bdcc9e882171d77c72e4efa1ec4a60942e",
-      "page_count": 4
-    },
-    {
-      "company_id": "kriti",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/kriti/kriti_FY2023.pdf",
-      "pdf_hash": "0fe530b62730feadbe86592d273bfae1d83b7a4c544674e3a481ef0c8c0301dc",
-      "page_count": 4
+      "pdf_hash": "8604f72e9da8e5b24c75338231f63e9dd1e9e236f66373161aa6509757290ed4",
+      "page_count": 180
     },
     {
       "company_id": "manaksia",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/manaksia/manaksia_FY2026.pdf",
+      "pdf_hash": "6993742240915ca222f53460712fdc9fed608fa8e0936953beba13f7a5314c5b",
+      "page_count": 208
+    },
+    {
+      "company_id": "manaksia",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/manaksia/manaksia_FY2025.pdf",
+      "pdf_hash": "d1ca06ee54dbd8008ee6fc2ca5f2b0983414ca37c63929d1e3b7e2886a7fab69",
+      "page_count": 214
+    },
+    {
+      "company_id": "manaksia",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/manaksia/manaksia_FY2024.pdf",
-      "pdf_hash": "987db8a836b5de655fe9f89ab0c46dc890d0583d425fac62156813bb7682ce3b",
-      "page_count": 4
-    },
-    {
-      "company_id": "manaksia",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/manaksia/manaksia_FY2023.pdf",
-      "pdf_hash": "ea25a29e34cafedfee8451afbc0cbac536af595329ac8fa5158be3b1dff8ed7a",
-      "page_count": 4
+      "pdf_hash": "48a4a277792502771d188ec7544f4e252995e6c73a32976551d414377b124a65",
+      "page_count": 218
     },
     {
       "company_id": "sanghi",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/sanghi/sanghi_FY2025.pdf",
+      "pdf_hash": "2b9ede086676af135d954426df0291e4fc0e5887d04d6023a4f610b7fe704f88",
+      "page_count": 297
+    },
+    {
+      "company_id": "sanghi",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/sanghi/sanghi_FY2024.pdf",
-      "pdf_hash": "a5b54be616616eb6ecebbd93a1edd380c7f29323283ebf05ba6836a23601eb6e",
-      "page_count": 4
+      "pdf_hash": "52433c0e57690d82ede3972451dc5fb657823230c530de73969ac421c5c68132",
+      "page_count": 253
     },
     {
       "company_id": "sanghi",
-      "title": "Annual Report FY2023",
+      "title": "Annual Report 2023",
       "fiscal_year": "FY2023",
       "pdf_path": "data/raw/sanghi/sanghi_FY2023.pdf",
-      "pdf_hash": "ad8ea2bdc0b78a7659060cf7753c0193762fccea464e041ae34a8f79cde04645",
-      "page_count": 4
+      "pdf_hash": "c33a419580d2c019c5cf52635f6bd4c66d7f0bf17eea34b4dc39906293fc7a88",
+      "page_count": 167
     },
     {
       "company_id": "tirupati",
@@ -266,14 +354,6 @@
     },
     {
       "company_id": "tirupati",
-      "title": "Annual Report 2025",
-      "fiscal_year": "FY2025",
-      "pdf_path": "data/raw/tirupati/tirupati_FY2025.pdf",
-      "pdf_hash": "7faf794121e963ae0ca96f407a32e380cb92290399b20eae6b9382bbda7291d0",
-      "page_count": 0
-    },
-    {
-      "company_id": "tirupati",
       "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/tirupati/tirupati_FY2024.pdf",
@@ -282,35 +362,51 @@
     },
     {
       "company_id": "vishnu",
-      "title": "Annual Report FY2024",
-      "fiscal_year": "FY2024",
-      "pdf_path": "data/raw/vishnu/vishnu_FY2024.pdf",
-      "pdf_hash": "d524e929bfe6f902b71e09ba223bdc00f930e63bee741d467c597af450a52b6a",
-      "page_count": 4
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/vishnu/vishnu_FY2026.pdf",
+      "pdf_hash": "cd749b95b932bc0f526c899eae0d73ca7a58fe2cdd11b5a288fa926e6c0630c4",
+      "page_count": 120
     },
     {
       "company_id": "vishnu",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/vishnu/vishnu_FY2023.pdf",
-      "pdf_hash": "7120be3ef3575406d729e52196e4873e3c921990920ecb2d1f73354bb08305d2",
-      "page_count": 4
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/vishnu/vishnu_FY2025.pdf",
+      "pdf_hash": "fcc1b841db450b2e8ef938cbae3c99e21287211c0ffcf56280f2e2fac1d9ca0b",
+      "page_count": 116
+    },
+    {
+      "company_id": "vishnu",
+      "title": "Annual Report 2024",
+      "fiscal_year": "FY2024",
+      "pdf_path": "data/raw/vishnu/vishnu_FY2024.pdf",
+      "pdf_hash": "5d7dfb772ee601e2f8a4ec7cc5906a3bb220094d0542b6c839d288dfd6d67265",
+      "page_count": 108
     },
     {
       "company_id": "automotive",
-      "title": "Annual Report FY2024",
+      "title": "Annual Report 2026",
+      "fiscal_year": "FY2026",
+      "pdf_path": "data/raw/automotive/automotive_FY2026.pdf",
+      "pdf_hash": "21a32644e31f70991e70aa22b5b59c677e02f40eb65f120da17896c78141b4cd",
+      "page_count": 278
+    },
+    {
+      "company_id": "automotive",
+      "title": "Annual Report 2025",
+      "fiscal_year": "FY2025",
+      "pdf_path": "data/raw/automotive/automotive_FY2025.pdf",
+      "pdf_hash": "69d7a068d7052b6f9b6451796f074f213c9dca93b423400565c6d880d0541879",
+      "page_count": 252
+    },
+    {
+      "company_id": "automotive",
+      "title": "Annual Report 2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/automotive/automotive_FY2024.pdf",
-      "pdf_hash": "21ce25b349441a882a0c266a5236e946fe549b6cac89691a22ea3eba41e3e1f4",
-      "page_count": 4
-    },
-    {
-      "company_id": "automotive",
-      "title": "Annual Report FY2023",
-      "fiscal_year": "FY2023",
-      "pdf_path": "data/raw/automotive/automotive_FY2023.pdf",
-      "pdf_hash": "80ad76d7c1077d78dfae7eaebd95eb147935da5658a44d2f0d602d8772ef4654",
-      "page_count": 4
+      "pdf_hash": "37bd9580e007f7ee337424e825b06ae84c9631c106fab6f0314386e628acec8e",
+      "page_count": 241
     }
   ]
 }

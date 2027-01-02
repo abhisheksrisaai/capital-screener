@@ -63,9 +63,12 @@ def main():
     for row in financials:
         fin_by_company[row["company_id"]][row["fiscal_year"]] = row
 
-    def pages_with(cid, anchors, year=None):
+    def pages_with(cid, anchors, year=None, context=None):
         # Word-boundary regex: bare substring matching lets "202" hit
         # every "2024"/"2025" year token, which would ground pages wrongly.
+        # Full annual reports also mention an anchor string in unrelated
+        # boilerplate (e.g. a sector name inside another company's name), so
+        # an optional context word must appear on the same chunk.
         patterns = [re.compile(r"\b" + re.escape(a) + r"\b") for a in anchors]
         pages, titles = [], []
         for ch in by_company.get(cid, []):
@@ -73,6 +76,8 @@ def main():
                 continue
             text = ch["text"]
             if any(p.search(text) for p in patterns):
+                if context and not any(c.lower() in text.lower() for c in context):
+                    continue
                 pages.append(ch["page"])
                 titles.append(ch.get("doc_title", ""))
         return sorted(set(pages)), sorted(set(titles))
@@ -110,6 +115,7 @@ def main():
                 f"{c['sector']}",
                 [c["sector"]],
                 None,
+                ["sector", "industry", "segment"],
                 "companies.json + filing chunks",
             ),
             (
@@ -117,6 +123,7 @@ def main():
                 f"{c['bse_code']}",
                 [c["bse_code"]],
                 None,
+                ["scrip", "ISIN", "BSE", "code"],
                 "companies.json + filing chunks",
             ),
             (
@@ -125,13 +132,14 @@ def main():
                 f"Rs {c['latest_revenue']} crore",
                 [str(c["latest_revenue"]), f"{c['latest_revenue']:.1f}"],
                 None,
+                ["revenue", "turnover", "income"],
                 "companies.json + filing chunks",
             ),
         ]
-        for q, exp, anchors, year, src in candidates:
+        for q, exp, anchors, year, ctx, src in candidates:
             if factual_made >= 10:
                 break
-            pages, titles = pages_with(cid, anchors, year)
+            pages, titles = pages_with(cid, anchors, year, context=ctx)
             if pages:
                 add("factual", cid, q, exp, pages[:3], titles[:2], src)
                 factual_made += 1
@@ -227,12 +235,17 @@ def main():
                 )
                 break
     # topics verified absent from a company's chunks
+    # Topics that no longer qualify: full annual reports now mention
+    # promoter shareholding, auditor, quarterly results, dividend and
+    # remuneration for most companies. These are verified absent in >= 5
+    # companies' chunks on the full-PDF corpus (re-check with the loop below).
     absent_topics = [
-        ("promoter shareholding percentage", ["promoter", "shareholding", "promoters"]),
-        ("statutory auditor firm name", ["auditor", "audit firm", "statutory auditor"]),
-        ("quarterly results", ["quarter", "Q1", "Q2", "quarterly"]),
-        ("dividend per share", ["dividend"]),
-        ("CEO remuneration", ["remuneration", "salary", "compensation"]),
+        ("top 10 customers", ["top 10 customers", "top ten customers"]),
+        ("employee count", ["employee count", "number of employees"]),
+        ("gender diversity", ["gender diversity"]),
+        ("order book", ["order book"]),
+        ("patent count", ["patent"]),
+        ("investor grievance", ["investor grievance"]),
     ]
     topic_items = []
     for cid in sorted(companies):

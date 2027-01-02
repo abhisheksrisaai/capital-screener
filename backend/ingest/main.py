@@ -71,15 +71,19 @@ def carry_over_previous_filings(
     if not degraded:
         return filings, chunks, degraded
 
+    def _real_only(prev_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        # Never resurrect a 0-page or seed-fallback entry from the previous run.
+        return [f for f in prev_list if int(f.get("page_count") or 0) > SEED_MAX_PAGES]
+
     out_filings: List[Dict[str, Any]] = []
     for company_id, fresh_list in fresh_by_company.items():
         if company_id in degraded:
-            out_filings.extend(prev_by_company.get(company_id, fresh_list))
+            out_filings.extend(_real_only(prev_by_company.get(company_id, [])) or fresh_list)
         else:
             out_filings.extend(fresh_list)
     for company_id in sorted(degraded):
         if company_id not in fresh_by_company:
-            out_filings.extend(prev_by_company.get(company_id, []))
+            out_filings.extend(_real_only(prev_by_company.get(company_id, [])))
 
     fresh_chunks_by_company: Dict[str, List[Dict[str, Any]]] = {}
     for chunk in chunks:

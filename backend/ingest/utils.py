@@ -185,7 +185,7 @@ def parse_screener_financials(slug: str) -> Dict[str, Any]:
         for link in docs.select("a[href$='.pdf'], a[href*='.pdf']"):
             href = link.get("href", "")
             title = link.get_text(strip=True) or "Annual Report"
-            if "annual" in title.lower() or "report" in title.lower():
+            if "annual report" in title.lower():
                 if href.startswith("/"):
                     href = f"https://www.screener.in{href}"
                 annual_reports.append({"title": clean_doc_title(title), "url": href})
