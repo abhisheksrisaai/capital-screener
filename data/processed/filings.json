@@ -125,7 +125,7 @@
       "title": "Annual Report FY2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/sbal/sbal_FY2024.pdf",
-      "pdf_hash": "60f453de27c1a242619cfa0a568980f24d7127f16c47d6bfaa7dfc30fe2362c7",
+      "pdf_hash": "1fd57e110de75c509f0052f036c6f6eabee0d0895196fb7fbd3e3b8498651b73",
       "page_count": 4
     },
     {
@@ -133,7 +133,7 @@
       "title": "Annual Report FY2023",
       "fiscal_year": "FY2023",
       "pdf_path": "data/raw/sbal/sbal_FY2023.pdf",
-      "pdf_hash": "0fe76035baa994cf0360240d9746ab68a35989286d1eedc011ffbfcb60a012c9",
+      "pdf_hash": "08a54bd8f839348380c9231272855e79535af7537871146efd28adc92faf6afb",
       "page_count": 4
     },
     {
@@ -189,7 +189,7 @@
       "title": "Annual Report FY2024",
       "fiscal_year": "FY2024",
       "pdf_path": "data/raw/dynemic/dynemic_FY2024.pdf",
-      "pdf_hash": "8bba00d3c0e645136ceca339811e66dfe47e61bc649d24599b00a9c42f93447c",
+      "pdf_hash": "a623d15d47992f0222da3a2cfe1751e59bad8b07ecea876e18d8c8d7cd78605a",
       "page_count": 4
     },
     {
@@ -197,7 +197,7 @@
       "title": "Annual Report FY2023",
       "fiscal_year": "FY2023",
       "pdf_path": "data/raw/dynemic/dynemic_FY2023.pdf",
-      "pdf_hash": "84c180edc85ac0e78bcd29b9bc72a9991e24dc9a1cd6b75db7a9614f9d880bd5",
+      "pdf_hash": "02ec3dc50d5f2f8a79047a10072cbc3f8292af91a790e4319c156535072171d9",
       "page_count": 4
     },
     {
