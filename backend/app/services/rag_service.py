@@ -1,5 +1,6 @@
 """RAG service for filing chunks stored in Qdrant."""
 
+import hashlib
 import json
 import logging
 import uuid
@@ -43,6 +44,23 @@ class RAGService:
         base = Path(settings.QDRANT_LOCAL_PATH or settings.project_root / "qdrant_data")
         return base / "filing_tfidf_vectorizer.joblib"
 
+    def _vectorizer_meta_path(self) -> Path:
+        return self._vectorizer_path().with_suffix(".meta.json")
+
+    @staticmethod
+    def _corpus_fingerprint(corpus: List[str]) -> str:
+        digest = hashlib.sha256()
+        for text in corpus:
+            digest.update(text.encode("utf-8", "ignore"))
+            digest.update(b"\x00")
+        return digest.hexdigest()[:16]
+
+    def _write_vectorizer_meta(self, corpus: List[str]) -> None:
+        self._vectorizer_meta_path().write_text(
+            json.dumps({"chunks": len(corpus), "fingerprint": self._corpus_fingerprint(corpus)}),
+            encoding="utf-8",
+        )
+
     def _get_or_create_vectorizer(self, corpus: Optional[List[str]] = None):
         from sklearn.feature_extraction.text import TfidfVectorizer
         import joblib
@@ -67,6 +85,7 @@ class RAGService:
         self._vectorizer.fit(corpus)
         v_path.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump(self._vectorizer, str(v_path))
+        self._write_vectorizer_meta(corpus)
         return self._vectorizer
 
     def generate_embedding(self, text: str, corpus: Optional[List[str]] = None) -> List[float]:
@@ -93,29 +112,31 @@ class RAGService:
 
     def upsert_chunks(self, chunks: List[Dict[str, Any]], corpus: List[str]) -> int:
         self.ensure_collection()
-        points: List[PointStruct] = []
-        for i, chunk in enumerate(chunks):
-            text = chunk["text"]
-            embedding = self.generate_embedding(text, corpus=corpus)
-            key = (
-                f"{chunk['company_id']}:{chunk.get('filing_year')}:"
-                f"{chunk.get('page')}:{chunk.get('chunk_index')}"
-            )
-            point_id = chunk.get("point_id") or str(uuid.uuid5(uuid.NAMESPACE_URL, key))
-            payload = {
-                "company_id": chunk["company_id"],
-                "filing_year": chunk.get("filing_year", ""),
-                "doc_title": chunk.get("doc_title", ""),
-                "page": chunk.get("page", 0),
-                "chunk_index": chunk.get("chunk_index", 0),
-                "text": text[:2000],
-            }
-            points.append(PointStruct(id=point_id, vector=embedding, payload=payload))
-
+        # Upsert in batches instead of building every PointStruct first: with
+        # the full-PDF corpus (12k chunks x 384-d vectors) the all-at-once
+        # list alone is >150 MB and OOMs a 512 MB instance at startup.
         batch_size = 64
-        for start in range(0, len(points), batch_size):
-            self.qdrant.upsert(collection_name=COLLECTION_NAME, points=points[start : start + batch_size])
-        return len(points)
+        for start in range(0, len(chunks), batch_size):
+            batch: List[PointStruct] = []
+            for chunk in chunks[start : start + batch_size]:
+                text = chunk["text"]
+                embedding = self.generate_embedding(text, corpus=corpus)
+                key = (
+                    f"{chunk['company_id']}:{chunk.get('filing_year')}:"
+                    f"{chunk.get('page')}:{chunk.get('chunk_index')}"
+                )
+                point_id = chunk.get("point_id") or str(uuid.uuid5(uuid.NAMESPACE_URL, key))
+                payload = {
+                    "company_id": chunk["company_id"],
+                    "filing_year": chunk.get("filing_year", ""),
+                    "doc_title": chunk.get("doc_title", ""),
+                    "page": chunk.get("page", 0),
+                    "chunk_index": chunk.get("chunk_index", 0),
+                    "text": text[:2000],
+                }
+                batch.append(PointStruct(id=point_id, vector=embedding, payload=payload))
+            self.qdrant.upsert(collection_name=COLLECTION_NAME, points=batch)
+        return len(chunks)
 
     def search(self, company_id: str, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
         return self.search_all(query, top_k=top_k, company_id=company_id)
@@ -177,10 +198,23 @@ class RAGService:
         except Exception:
             logger.warning("Could not reset Qdrant collection before reseed")
         self._vectorizer = None
+        corpus = [c["text"] for c in chunks]
         v_path = self._vectorizer_path()
         if v_path.exists():
-            v_path.unlink()
-        corpus = [c["text"] for c in chunks]
+            # Reuse a vectorizer that was prefit for exactly this corpus (the
+            # Docker image ships one built at image-build time). Refitting
+            # TF-IDF on the full corpus peaks at ~400 MB and OOMs the 512 MB
+            # free instance at startup. Refit only when the fingerprint differs.
+            try:
+                meta = json.loads(self._vectorizer_meta_path().read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                meta = {}
+            if meta.get("fingerprint") != self._corpus_fingerprint(corpus):
+                v_path.unlink()
+                try:
+                    self._vectorizer_meta_path().unlink()
+                except OSError:
+                    pass
         return self.upsert_chunks(chunks, corpus=corpus)
 
 
